@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Cumpleaños ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+}
+
+.screen {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  transition: opacity 1s;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  background: white;
+  color: #ff4d6d;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+h1 {
+  font-size: 2.5em;
+  animation: fade 2s;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 600px;
+  animation: slide 2s;
+}
+
+@keyframes slide {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 6s linear;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="start">
+  <button onclick="showMessage()">💖 Toca aquí 💖</button>
+</div>
+
+<div class="screen" id="message" style="opacity:0; pointer-events:none;">
+  <h1>🎂 Feliz cumpleaños 🎂</h1>
+  <h1>💖 Mi princesita hermosa 💖</h1>
+
+  <div class="card">
+    <p>
+     Feliz cumpleaños mi princesita hermosa te amo mucho y siempre lo voy hacer le pido a Dios que te bendiga y te de muchos años mas de vida,quiero que sepas que aqui sigo esperando a que un dia podamos estar juntos y mientras tanto sigo amandote cada dia mas, tengo mucha fe que muy pronto ya podamos estra juntos y seamos felices pero todo a su tiempo, Te amo mucho mucho y espero que te la pases bien en este diamuy especial, y espero te guste tu regalo es conmucho cariño y amor.</p>
+  </div>
+</div>
+
+<script>
+function showMessage() {
+  document.getElementById("start").style.opacity = "0";
+  setTimeout(() => {
+    document.getElementById("start").style.display = "none";
+    const msg = document.getElementById("message");
+    msg.style.opacity = "1";
+    msg.style.pointerEvents = "auto";
+  }, 1000);
+}
+
+function heart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = (15 + Math.random() * 30) + "px";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}
+
+setInterval(heart, 300);
+</script>
+
+</body>
+</html>
